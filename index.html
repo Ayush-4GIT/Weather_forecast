@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecast</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="search-bar">
+        <input type="text" id="city-input" placeholder="Search city..." aria-label="Search city">
+      </div>
+      <button id="search-btn">Search</button>
+      <button id="geo-btn" title="Use my location">📍</button>
+      <div id="error-message" class="error-msg"></div>
+    </header>
+
+    <!-- Loading State -->
+    <div id="loading-state">
+      <div class="glass skeleton-panel shimmer"></div>
+      <div class="glass skeleton-box shimmer"></div>
+      <div class="skeleton-layout">
+        <div class="glass skeleton-panel shimmer" style="flex:1"></div>
+        <div class="glass skeleton-panel shimmer" style="flex:2"></div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="app-content">
+      
+      <!-- Current Conditions -->
+      <section class="glass current-panel">
+        <div class="current-main">
+          <div class="hero-icon" id="current-icon">--</div>
+          <div class="hero-desc">
+            <div class="location-name" id="location-name">--</div>
+            <div class="hero-temp" id="current-temp">--°</div>
+            <div class="weather-condition" id="current-condition">--</div>
+          </div>
+        </div>
+        <div class="current-extra">
+          <div class="detail-sub" id="current-feels-like">Feels like: --°</div>
+        </div>
+      </section>
+
+      <!-- Hourly Forecast -->
+      <section class="glass">
+        <div class="detail-title mb-10">🕒 Hourly Forecast</div>
+        <div class="hourly-row" id="hourly-container">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <div class="bottom-layout">
+        <!-- 7-Day Forecast -->
+        <section class="glass">
+           <div class="detail-title mb-10">📅 7-Day Forecast</div>
+           <div class="daily-list" id="daily-container">
+             <!-- Filled by JS -->
+           </div>
+        </section>
+
+        <!-- Details Grid -->
+        <section class="details-grid">
+          <div class="glass detail-card">
+            <div class="detail-title">🌅 Sunrise & Sunset</div>
+            <div class="detail-value" id="sunrise-val">--</div>
+            <div class="detail-sub" id="sunset-val">--</div>
+          </div>
+          <div class="glass detail-card">
+            <div class="detail-title">💧 Precipitation</div>
+            <div class="detail-value" id="precip-val">--%</div>
+            <div class="detail-sub">Chance of rain/snow</div>
+          </div>
+          <div class="glass detail-card">
+            <div class="detail-title">💨 Wind</div>
+            <div class="detail-value" id="wind-val">-- km/h</div>
+            <div class="detail-sub" id="wind-dir-val">Direction: --°</div>
+          </div>
+          <div class="glass detail-card">
+            <div class="detail-title">💦 Humidity</div>
+            <div class="detail-value" id="humidity-val">--%</div>
+            <div class="detail-sub">Relative humidity</div>
+          </div>
+          <div class="glass detail-card">
+            <div class="detail-title">☀️ UV Index</div>
+            <div class="detail-value" id="uv-val">--</div>
+            <div class="detail-sub" id="uv-sub">--</div>
+          </div>
+           <div class="glass detail-card">
+            <div class="detail-title">👁️ Visibility</div>
+            <div class="detail-value" id="vis-val">-- km</div>
+            <div class="detail-sub">Clear view</div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
